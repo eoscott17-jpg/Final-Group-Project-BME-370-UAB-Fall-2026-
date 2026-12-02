@@ -1,0 +1,66 @@
+%% USER INPUT
+Sex = menu('Select Sex',...
+    'Male',...
+    'Female');
+
+Condition = menu('Select Condition',...
+    'Healthy',...
+    'COPD');
+
+if Disease == 2
+
+    Treatment = menu('Select Treatment',...
+        'None',...
+        'Albuterol');
+end
+%% Setting Params For Healthy 
+if Condition == 1
+    if Sex == 1
+        paramsHM = [3, 1.1, 1.2, 0.5, 2.094];
+        IRV = paramsHM(1);
+        ERV = paramsHM(2);
+        rv = paramsHM(3);
+        tv = paramsHM(4);
+        period = paramsHM(5);
+        y1 = tv * sin(period * x );
+        setUp = 
+        disp("The Residual Volume is: " + rv + "L.")
+
+    else
+        paramsHF = [1.9, 0.7, 1.1, 0.5, 2.094];
+        IRV = paramsHF(1);
+        ERV = paramsHF(2);
+        rv = paramsHF(3);
+        tv = paramsHF(4);
+        period = paramsHF(5);
+        y1 = tv * sin(period * x);
+        y2 = tv + ERV * sin(period * x);
+        disp("The Residual Volume is: " + rv + "L.")
+    end
+end 
+
+%% Setting Params For COPD 
+if Condtion == 2 && Treatment == 1
+    if Sex == 1
+        paramsCOPDM = [2.8, 0.8, 2.2, 0.45];
+    else
+        paramsCOPDF = [];
+    end
+end
+
+%% Setting Params For Treatment
+if Condtion == 2 && Treatment == 2
+    if Sex == 1
+        paramsAlbuterolM = [];
+    else
+        paramsAlbuterolF = [];
+    end
+end
+
+
+
+rv = 
+period = 
+
+y = amp * sin(period * x );
+
