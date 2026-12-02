@@ -1,0 +1,23 @@
+%% Main_COPD_Model.m
+
+clear;
+clc;
+close all;
+
+%% USER INPUT
+Sex = menu('Select Sex',...
+    'Male',...
+    'Female');
+
+Disease = menu('Select Condition',...
+    'Healthy',...
+    'COPD');
+
+Drug = 0;
+
+if Disease == 2
+
+    Drug = menu('Select Treatment',...
+        'None',...
+        'Albuterol');
+end
