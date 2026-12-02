@@ -1,0 +1,51 @@
+%% Main_COPD_Model.m
+
+clear;
+clc;
+close all;
+
+%% USER INPUT
+Sex = menu('Select Sex',...
+    'Male',...
+    'Female');
+
+Condition = menu('Select Condition',...
+    'Healthy',...
+    'COPD');
+
+Treatment = 0;
+
+if Disease == 2
+
+    Treatment = menu('Select Treatment',...
+        'None',...
+        'Albuterol');
+end
+%% Setting Params Based on Sex
+if Sex == 1
+    paramsM = []
+else 
+    paramsF = []
+end 
+
+%% Parameter Params Based on Condition
+if Condtion == 1
+    paramsH = []
+else 
+    paramsCOPD = []
+end
+
+%% Parameter Params Based on Treatment
+if Condtion == 1
+    paramsH = []
+else 
+    paramsCOPD = []
+end
+
+%% USER INPUT
+
+
+amp = 
+period = 
+
+y = amp * sin(period * x );
