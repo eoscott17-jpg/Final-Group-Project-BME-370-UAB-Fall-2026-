@@ -1,0 +1,99 @@
+%% Main_COPD_Model.m
+
+clear;
+clc;
+close all;
+
+%% TIME VECTOR
+
+x = linspace(0, 15, 1500);                  % Time over the course of 15 Seconds 
+
+%% USER INPUT
+
+Condition = menu('Select Condition',...     % User decides whether they want to see the graph for healthy or COPD
+    'Healthy',...
+    'COPD');
+
+if Condition == 2
+
+    Treatment = menu('Select Treatment',... % If the user decided to see COPD now user decides to see the graph for Just COPD or with Drug 
+        'None',...
+        'Albuterol');
+end
+%% Setting Params For Healthy 
+if Condition == 1
+        paramsHM = [3, 1.1, 1.2, 0.5, 2.094];
+        IRV = paramsHM(1);
+        ERV = paramsHM(2);
+        rv = paramsHM(3);
+        tv = paramsHM(4);
+        period = paramsHM(5);
+
+        y1 = tv * sin(period * x );
+        setupForIRVERVGraph = sin(period*x);
+        y2 = zeros(size(setupForIRVERVGraph));
+        y2(setupForIRVERVGraph >= 0) = (tv +IRV) .* setupForIRVERVGraph(setupForIRVERVGraph >= 0);
+        y2(setupForIRVERVGraph < 0) = (tv +IRV) .* setupForIRVERVGraph(setupForIRVERVGraph < 0);
+
+        plot (x,y1)
+        hold on 
+        plot (x,y2)
+        xlabel('Time (S)');
+        ylabel('Lung Volume (L)');
+        title('Healthy Lung Volume');
+        legend('Tidal Volume', 'IRV,ERV');
+        hold off
+
+        disp("The Residual Volume is: " + rv + "L.")
+end 
+
+%% Setting Params For COPD 
+if Condition == 2 && Treatment == 1
+        paramsCOPDM = [2.8, 0.8, 2.2, 0.45, 2.511];
+        IRV = paramsCOPDM(1);
+        ERV = paramsCOPDM(2);
+        rv = paramsCOPDM(3);
+        tv = paramsCOPDM(4);
+        period = paramsCOPDM(5);
+
+        y1 = tv * sin(period * x );
+        setupForIRVERVGraph = sin(period*x);
+        y2 = zeros(size(setupForIRVERVGraph));
+        y2(setupForIRVERVGraph >= 0) = (tv +IRV) .* setupForIRVERVGraph(setupForIRVERVGraph >= 0);
+        y2(setupForIRVERVGraph < 0) = (tv +IRV) .* setupForIRVERVGraph(setupForIRVERVGraph < 0);
+
+        plot (x,y1)
+        hold on 
+        plot (x,y2)
+        xlabel('Time (S)');
+        ylabel('Lung Volume (L)');
+        title('COPD Lung Volume');
+        legend('Tidal Volume', 'IRV,ERV');
+        hold off
+end
+
+%% Setting Params For Treatment
+if Condition == 2 && Treatment == 2
+        paramsAlbuterolM = [2.9, 0.95, 1.7, 0.475, 2.3];
+        IRV = paramsAlbuterolM(1);
+        ERV = paramsAlbuterolM(2);
+        rv = paramsAlbuterolM(3);
+        tv = paramsAlbuterolM(4);
+        period = paramsAlbuterolM(5);
+
+        y1 = tv * sin(period * x );
+        setupForIRVERVGraph = sin(period*x);
+        y2 = zeros(size(setupForIRVERVGraph));
+        y2(setupForIRVERVGraph >= 0) = (tv +IRV) .* setupForIRVERVGraph(setupForIRVERVGraph >= 0);
+        y2(setupForIRVERVGraph < 0) = (tv +IRV) .* setupForIRVERVGraph(setupForIRVERVGraph < 0);
+
+        plot (x,y1)
+        hold on 
+        plot (x,y2)
+        xlabel('Time (S)');
+        ylabel('Lung Volume (L)');
+        title('COPD Treated With Albuterol Lung Volume');
+        legend('Tidal Volume', 'IRV,ERV');
+        hold off
+end
+
