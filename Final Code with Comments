@@ -1,0 +1,115 @@
+%% Main_COPD_Model.m
+
+clear;
+clc;
+close all;
+
+%% TIME VECTOR
+
+x = linspace(0, 15, 1500);                      % Time over the course of 15 Seconds 
+
+%% USER INPUT
+
+Condition = menu('Select Condition',...         % User decides whether they want to see the graph for healthy or COPD
+    'Healthy',...
+    'COPD');
+
+if Condition == 2
+
+    Treatment = menu('Select Treatment',...     % If the user decided to see COPD now user decides to see the graph for Just COPD or with Drug 
+        'None',...
+        'Albuterol');
+end
+
+%% Creator Note: We initially tried to do another variable based around sex 
+% having values for male and female models. However upon researching we 
+% found that only male values or general values existed. For this reason
+% our model exclusively determines these conditions for a male model. This is
+% a research gap that should be studied in the future.
+
+%% Setting Params For Healthy 
+if Condition == 1
+        paramsHM = [3, 1.1, 1.2, 0.5, 2.094];       % Create Packed Presets for IRV, ERV, RV, TV, and Period for Male Healthy condition 
+        IRV = paramsHM(1);                          % Unpacking Preset for Inspiratory Reserve Volume (IRV) for Male Healthy condition 
+        ERV = paramsHM(2);                          % Unpacking Preset for Expiatory Reserve Volume (ERV) for Male Healthy condition
+        rv = paramsHM(3);                           % Unpacking Preset for residual volume (rv) for Male Healthy condition
+        tv = paramsHM(4);                           % Unpacking Preset for tidal volume (tv) for Male Healthy condition
+        period = paramsHM(5);                       % Unpacking Preset for Period (How long one breath is) for Male Healthy condition
+
+        % The Equation and plotting is the same for every section so it
+        % will only be broken down here under healthy:
+
+        y1 = tv * sin(period * x );                 % Sin equation 1 for graphing just tidal volume using tidal volume = amplitude and period = length of breath
+        setupForIRVERVGraph = sin(period*x);        % Due to sin graphs having the same amp. as they rise and fall needed a piecewise equation to account for IRV and ERV being different
+        y2 = zeros(size(setupForIRVERVGraph));      % This change of height happens at zero and accounts for the change from IRV to ERV and Vis-Versa 
+        y2(setupForIRVERVGraph >= 0) = (tv +IRV) .* setupForIRVERVGraph(setupForIRVERVGraph >= 0); % For IRV aka above zero
+        y2(setupForIRVERVGraph < 0) = (tv +ERV) .* setupForIRVERVGraph(setupForIRVERVGraph < 0);   % For ERV aka below zero
+
+        plot (x,y1)                                 % Plotting x(time) vs y1(tidal volume only)
+        hold on                                     % Graphs both together 
+        plot (x,y2)                                 % Plotting x(time) vs y2(tidal volume + IRV and ERV)
+        xlabel('Time (S)');                         % x Label = Time Label (in seconds)
+        ylabel('Lung Volume (L)');                  % y Label = Lung Volume (in liters)
+        title('Healthy Lung Volume');               % title of graph for healthy so (Healthy Lung volume)
+        legend('Tidal Volume', 'IRV,ERV');          % Legend 
+        hold off                                    % Turning hold off 
+
+        disp("The Residual Volume is: " + rv + "L.") % Displaying Residual Volume 
+end 
+
+%% Setting Params For COPD 
+if Condition == 2 && Treatment == 1
+        paramsCOPDM = [2.8, 0.8, 2.2, 0.45, 2.511]; % Create Packed Presets for IRV, ERV, RV, TV, and Period for Male COPD condition 
+        IRV = paramsCOPDM(1);                       % Unpacking Preset for Inspiratory Reserve Volume (IRV) for Male COPD condition 
+        ERV = paramsCOPDM(2);                       % Unpacking Preset for Expiatory Reserve Volume (ERV) for Male COPD condition
+        rv = paramsCOPDM(3);                        % Unpacking Preset for residual volume (rv) for Male COPD condition
+        tv = paramsCOPDM(4);                        % Unpacking Preset for tidal volume (tv) for Male COPD condition
+        period = paramsCOPDM(5);                    % Unpacking Preset for Period (How long one breath is) for Male COPD condition
+
+        y1 = tv * sin(period * x );
+        setupForIRVERVGraph = sin(period*x);
+        y2 = zeros(size(setupForIRVERVGraph));
+        y2(setupForIRVERVGraph >= 0) = (tv +IRV) .* setupForIRVERVGraph(setupForIRVERVGraph >= 0);
+        y2(setupForIRVERVGraph < 0) = (tv +ERV) .* setupForIRVERVGraph(setupForIRVERVGraph < 0);
+
+        plot (x,y1)
+        hold on 
+        plot (x,y2)
+        xlabel('Time (S)');
+        ylabel('Lung Volume (L)');
+        title('COPD Lung Volume');
+        legend('Tidal Volume', 'IRV,ERV');
+        hold off
+
+        disp("The Residual Volume is: " + rv + "L.")
+
+end
+
+%% Setting Params For Treatment
+if Condition == 2 && Treatment == 2
+        paramsAlbuterolM = [2.9, 0.95, 1.7, 0.475, 2.3];    % Create Packed Presets for IRV, ERV, RV, TV, and Period for Male Treatment condition 
+        IRV = paramsAlbuterolM(1);                          % Unpacking Preset for Inspiratory Reserve Volume (IRV) for Male Treatment condition 
+        ERV = paramsAlbuterolM(2);                          % Unpacking Preset for Expiatory Reserve Volume (ERV) for Male Treatment condition
+        rv = paramsAlbuterolM(3);                           % Unpacking Preset for residual volume (rv) for Male Treatment condition
+        tv = paramsAlbuterolM(4);                           % Unpacking Preset for tidal volume (tv) for Male Treatment condition
+        period = paramsAlbuterolM(5);                       % Unpacking Preset for Period (How long one breath is) for Male Treatment condition
+
+        y1 = tv * sin(period * x );
+        setupForIRVERVGraph = sin(period*x);
+        y2 = zeros(size(setupForIRVERVGraph));
+        y2(setupForIRVERVGraph >= 0) = (tv +IRV) .* setupForIRVERVGraph(setupForIRVERVGraph >= 0);
+        y2(setupForIRVERVGraph < 0) = (tv +ERV) .* setupForIRVERVGraph(setupForIRVERVGraph < 0);
+
+        plot (x,y1)
+        hold on 
+        plot (x,y2)
+        xlabel('Time (S)');
+        ylabel('Lung Volume (L)');
+        title('COPD Treated With Albuterol Lung Volume');
+        legend('Tidal Volume', 'IRV,ERV');
+        hold off
+
+        disp("The Residual Volume is: " + rv + "L.")
+
+end
+
